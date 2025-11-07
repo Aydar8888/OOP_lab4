@@ -10,7 +10,7 @@ public:
     Trapezoid(): vertex(std::make_unique<Point<T>>(T{}, T{})), a(T{}), b(T{}),height(T{}) {}
 
     Trapezoid(T x, T y, T a, T b, T height) 
-            : vertex(std::make_unique<Point<T>>(T{}, T{})), a(a), b(b), height(height) {
+            : vertex(std::make_unique<Point<T>>(x, y)), a(a), b(b), height(height) {
         if (a < T{} || b < T{} || height < T{}) {
             throw std::invalid_argument("Основания и высота трапеции не могут быть отрицательными!");
         }
@@ -38,17 +38,17 @@ public:
     }
 
     void read(std::istream& is) {
-        T x, y, a, b, h;
-        is >> x >> y >> a >> b >> height;
-        
-        if (a < T{} || b < T{} || height < T{}) {
+        T x, y, ta, tb, th;
+        is >> x >> y >> ta >> tb >> th;
+
+        if (ta < T{} || tb < T{} || th < T{}) {
             throw std::invalid_argument("Основания и высота трапеции не могут быть отрицательными!");
         }
-        
+
         vertex = std::make_unique<Point<T>>(x, y);
-        a = a;
-        b = b;
-        height = h;
+        a = ta;
+        b = tb;
+        height = th;
     }
 
 

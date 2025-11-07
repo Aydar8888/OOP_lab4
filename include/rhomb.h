@@ -11,7 +11,7 @@ public:
     Rhomb() : vertex(std::make_unique<Point<T>>(T{}, T{})), d1(T{}), d2(T{}) {}
 
     Rhomb(T x, T y, T d1, T d2) 
-            : vertex(std::make_unique<Point<T>>(T{}, T{})), d1(d1), d2(d2) {
+            : vertex(std::make_unique<Point<T>>(x, y)), d1(d1), d2(d2) {
         if (d1 < T{} || d2 < T{}) {
             throw std::invalid_argument("Диагонали ромба не могут быть отрицательными!");
         }
@@ -37,15 +37,14 @@ public:
 
     void read(std::istream& is) {
         T x, y, diag1, diag2;
-        is >> x >> y >> d1 >> d2;
-        if (d1 < T{} || d2 < T{}) {
+        is >> x >> y >> diag1 >> diag2;
+        if (diag1 < T{} || diag2 < T{}) {
             throw std::invalid_argument("Диагонали ромба не могут быть отрицательными!");
         }
         vertex = std::make_unique<Point<T>>(x, y);
         d1 = diag1;
         d2 = diag2;
     }
-
 
     Rhomb(const Rhomb& other)
         : vertex(std::make_unique<Point<T>>(other.vertex->get_x(), other.vertex->get_y())), d1(other.d1), d2(other.d2) {}

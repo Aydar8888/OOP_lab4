@@ -13,7 +13,7 @@ public:
     Rectangle() : vertex(std::make_unique<Point<T>>(T{}, T{})), width(0.0), height(0.0) {}
 
     Rectangle(T x, T y, T w, T h) 
-            : vertex(std::make_unique<Point<T>>(T{}, T{})), width(w), height(h) {
+            : vertex(std::make_unique<Point<T>>(x, y)), width(w), height(h) {
         if (width < T{} || height < T{}) {
             throw std::invalid_argument("Ширина и высота прямоугольника не могут быть отрицательными!");
         }
@@ -72,7 +72,7 @@ public:
     }
 
     bool operator==(const Rectangle& other) const {
-        return vertex->get_x() == other.vertex->get_x() && vertex->get_y() == other.vertex->get_y() && width == other.width_ && height == other.height;
+        return vertex->get_x() == other.vertex->get_x() && vertex->get_y() == other.vertex->get_y() && width == other.width && height == other.height;
     }
 
     operator double() const {

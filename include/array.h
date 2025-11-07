@@ -14,8 +14,8 @@ public:
     Array() : Array(4) {}
     Array(size_t cap) 
         : array_size(0), 
-          capacity(cap == 0 ? 1u : cap),
-          data(std::shared_ptr<T[]>(new T[capacity])) {}
+          capacity(cap == 0 ? 1 : cap),
+          data(std::make_shared<T[]>(capacity)) {}
 
     ~Array() = default; 
 
@@ -24,7 +24,7 @@ public:
 
         if (array_size >= capacity) {
             size_t new_capacity = capacity * 2;
-            std::shared_ptr<T[]> new_data(new T[new_capacity]);
+            std::shared_ptr<T[]> new_data = std::make_shared<T[]>(new_capacity);
             
             for (size_t i = 0; i < array_size; ++i) {
                 new_data[i] = std::move(data[i]);
